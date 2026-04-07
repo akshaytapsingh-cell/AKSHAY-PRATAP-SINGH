@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites Restaurant</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ===== HEADER & NAV ===== */
+        header {
+            background: linear-gradient(135deg, #8B0000, #a52a2a);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #222;
+            padding: 12px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 12px;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover, nav a:focus {
+            color: #ffcc00;
+            background: rgba(255,204,0,0.1);
+            outline: none;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200') center/cover no-repeat;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #8B0000;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ffcc00;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            color: #555;
+        }
+
+        /* ===== MENU CATEGORIES ===== */
+        .menu-category {
+            margin: 50px 0;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: #8B0000;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #ffcc00;
+            display: inline-block;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 280px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(139, 0, 0, 0.2);
+            border-color: #ffcc00;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item h4 {
+            color: #8B0000;
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+
+        .menu-item p.description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .menu-item .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .menu-item .price::before {
+            content: '₹';
+            font-size: 1.1rem;
+            margin-right: 2px;
+        }
+
+        /* ===== RESERVATION FORM ===== */
+        .reservation-form {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 30px auto 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #8B0000, #a52a2a);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.3);
+        }
+
+        button:hover, button:focus {
+            background: linear-gradient(135deg, #a52a2a, #8B0000);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 0, 0, 0.4);
+            outline: none;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .contact-info span {
+            margin-right: 8px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+            
+            nav a {
+                display: block;
+                margin: 5px 0;
+                padding: 10px;
+            }
+            
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 40px 15px;
+            }
+            
+            .menu-item {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .reservation-form {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            button {
+                width: 100%;
+                padding: 14px;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Skip link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #8B0000;
+            color: white;
+            padding: 8px 15px;
+            z-index: 2000;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Accessibility: Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>🍽️ Delicious Bites</h1>
+        <p>Taste the Best Food in Town</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#reservation">Book a Table</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main id="main-content">
+        <section class="hero" id="home" aria-label="Welcome banner">
+            <h1>Welcome to Our Restaurant</h1>
+            <p>Fresh, Delicious & Made with Love ❤️</p>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Us</h2>
+            <p>Delicious Bites is a place where food meets passion. We serve fresh and tasty meals made with high-quality, locally-sourced ingredients. Our chefs bring years of culinary expertise to create unforgettable dining experiences.</p>
+        </section>
+
+        <section class="section" id="menu" aria-labelledby="menu-heading">
+            <h2 id="menu-heading">Our Menu</h2>
+            <p>Explore our chef's special creations, crafted with love and the finest ingredients.</p>
+            
+            <!-- STARTERS -->
+            <div class="menu-category">
+                <h3>🥗 Starters & Appetizers</h3>
+                <div class="menu" role="list">
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400" alt="Chicken Wings">
+                        <div class="menu-item-content">
+                            <h4>🍗 Chicken Wings</h4>
+                            <p class="description">Spicy buffalo wings with ranch dip</p>
+                            <div class="price">249</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1573140401552-388e7e2f00b8?w=400" alt="Garlic Bread">
+                        <div class="menu-item-content">
+                            <h4>🥖 Garlic Bread</h4>
+                            <p class="description">Toasted bread with garlic butter & herbs</p>
+                            <div class="price">149</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" alt="Fresh Salad">
+                        <div class="menu-item-content">
+                            <h4>🥗 Fresh Garden Salad</h4>
+                            <p class="description">Mixed greens with veggies & dressing</p>
+                            <div class="price">179</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN COURSE -->
+            <div class="menu-category">
+                <h3>🍽️ Main Course</h3>
+                <div class="menu" role="list">
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Pizza">
+                        <div class="menu-item-content">
+                            <h4>🍕 Pizza</h4>
+                            <p class="description">Cheese, pepperoni & veggie options</p>
+                            <div class="price">299</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+                        <div class="menu-item-content">
+                            <h4>🍔 Cheese Burger</h4>
+                            <p class="description">Juicy patty with cheese & fresh veggies</p>
+                            <div class="price">199</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400" alt="Pasta">
+                        <div class="menu-item-content">
+                            <h4>🍝 Italian Pasta</h4>
+                            <p class="description">Creamy Alfredo or tangy Arrabiata</p>
+                            <div class="price">249</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a7270d288?w=400" alt="Grilled Salmon">
+                        <div class="menu-item-content">
+                            <h4>🐟 Grilled Salmon</h4>
+                            <p class="description">Fresh salmon with lemon & herbs</p>
+                            <div class="price">449</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400" alt="Tacos">
+                        <div class="menu-item-content">
+                            <h4>🌮 Mexican Tacos</h4>
+                            <p class="description">Soft tacos with spicy filling</p>
+                            <div class="price">229</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESSERTS -->
+            <div class="menu-category">
+                <h3>🍰 Desserts</h3>
+                <div class="menu" role="list">
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Chocolate Cake">
+                        <div class="menu-item-content">
+                            <h4>🍫 Chocolate Cake</h4>
+                            <p class="description">Rich chocolate layer cake</p>
+                            <div class="price">199</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" alt="Ice Cream">
+                        <div class="menu-item-content">
+                            <h4>🍨 Ice Cream Sundae</h4>
+                            <p class="description">Vanilla ice cream with toppings</p>
+                            <div class="price">149</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BEVERAGES -->
+            <div class="menu-category">
+                <h3>🥤 Beverages</h3>
+                <div class="menu" role="list">
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Cold Coffee">
+                        <div class="menu-item-content">
+                            <h4>☕ Cold Coffee</h4>
+                            <p class="description">Iced coffee with whipped cream</p>
+                            <div class="price">149</div>
+                        </div>
+                    </div>
+                    <div class="menu-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1613478204114-af86541f4a78?w=400" alt="Fresh Juice">
+                        <div class="menu-item-content">
+                            <h4>🍊 Fresh Juice</h4>
+                            <p class="description">Orange, watermelon, or mixed fruit</p>
+                            <div class="price">129</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="reservation" aria-labelledby="reservation-heading">
+            <h2 id="reservation-heading">Book a Table</h2>
+            <p>Reserve your spot for an unforgettable dining experience!</p>
+            
+            <form class="reservation-form" id="booking-form" action="#" method="POST" aria-label="Table reservation form">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name" aria-required="true">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210" pattern="[0-9+\s\-()]{10,15}" aria-required="true">
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Preferred Date *</label>
+                    <input type="date" id="date" name="date" required aria-required="true">
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <input type="number" id="guests" name="guests" min="1" max="20" value="2">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Special Requests</label>
+                    <textarea id="message" name="message" placeholder="Any allergies, preferences, or special occasions?"></textarea>
+                </div>
+                
+                <button type="submit">✨ Reserve Now</button>
+            </form>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact Us</h2>
+            <div class="contact-info">
+                <p><span>📍</span> Delhi, India</p>
+                <p><span>📞</span> <a href="tel:+919876543210" style="color:#8B0000; text-decoration:none;">+91 9876543210</a></p>
+                <p><span>✉️</span> <a href="mailto:info@deliciousbites.com" style="color:#8B0000; text-decoration:none;">info@deliciousbites.com</a></p>
+                <p><span>🕒</span> Open Daily: 11:00 AM - 11:00 PM</p>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>© 2026 Delicious Bites Restaurant | All Rights Reserved</p>
+        <p style="margin-top:8px; font-size:0.9rem; opacity:0.8;">Crafted with ❤️ for food lovers</p>
+    </footer>
+
+    <script>
+        // Simple form validation and submission handler
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            
+            // Basic validation
+            if (!name || !phone || !date) {
+                alert('Please fill in all required fields (*)');
+                return;
+            }
+            
+            // Show success message (in real app, this would send to server)
+            alert(`🎉 Thank you, ${name}!\n\nYour table reservation for ${date} has been received.\nWe'll confirm shortly via SMS/Email.\n\n📞 Call us: +91 9876543210`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Set min date for reservation to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
